@@ -1,162 +1,188 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morakli — curious things, built to play and learn</title>
-<meta name="description" content="Morakli is an independent studio making learning tools, games and interactive apps: Calcali, Nymbo, Plasmora and Lazotron.">
-<meta property="og:title" content="Morakli">
-<meta property="og:description" content="Curious things, built to play and learn.">
-<meta name="theme-color" content="#14141A">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morakli · Curious things, built to play and learn</title>
+<meta name="description" content="Morakli makes playful software: Calcali, Nymbo, Plasmora and Lazotron.">
+<meta name="theme-color" content="#FFF6E9">
+<meta property="og:title" content="Morakli"><meta property="og:description" content="Curious things, built to play and learn."><meta property="og:url" content="https://morakli.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Lexend:wght@600&family=Lilita+One&family=Comfortaa:wght@700&family=Audiowide&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#14141A; --ground:#F4F3EF; --card:#FFFFFF; --muted:#55555E; --accent:#FF5A36; --line:#E4E2DC;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-0.02em;margin:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#FFF6E9;color:#14141A;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.brand{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em}
+/* confetti */
+.bits{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bit{position:absolute;width:22px;height:22px;border-radius:6px;border:3px solid #14141A;animation:float 7s ease-in-out infinite}
+.bit.c{border-radius:50%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(25deg)}}
+/* header */
+header{position:relative;z-index:2;padding:20px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:24px}
+.brand svg circle{animation:hop 2.4s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:50px 16px}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-14px)}90%{transform:translateY(2px)}}
+nav a{font-weight:600;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:#FF5A36}
+/* hero */
+.hero{position:relative;padding:72px 0 96px;text-align:center}
+.hero .w{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.5vw,104px);line-height:.98;margin:0 auto 24px;max-width:13ch}
+.hl{display:inline-block;padding:0 .14em;border-radius:.18em;transform:rotate(-2deg)}
+.hl.y{background:#FFD23F}.hl.b{background:#5BC0FF;transform:rotate(2deg)}.hl.p{background:#FF8FCF}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:0 auto 36px;color:#3E3E47}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;background:#14141A;color:#fff;border:3px solid #14141A;box-shadow:0 5px 0 #FF5A36;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #FF5A36}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #FF5A36}
+.btn.alt{background:#fff;color:#14141A;box-shadow:0 5px 0 #14141A}.btn.alt:hover{box-shadow:0 8px 0 #14141A}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* work */
+section{padding:72px 0}
+.kicker{font:700 14px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF5A36;margin:0 0 8px}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:24px}
+.card{position:relative;display:flex;flex-direction:column;min-height:400px;border-radius:28px;border:3px solid #14141A;box-shadow:0 8px 0 #14141A;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 #14141A}
+.card:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+.art{flex:1;display:grid;place-items:center;padding:28px;min-height:230px;position:relative}
+.info{padding:22px 26px 26px;background:#fff;border-top:3px solid #14141A;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.info p{margin:0;color:#3E3E47;font-size:16px;max-width:34ch}
+.tag{flex:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid #14141A;background:#FFF6E9;white-space:nowrap}
+.tag.live{background:#B8F5C9}
+/* calcali */
+.k-cal{background:#fff;background-image:radial-gradient(#EDEAE2 1.5px,transparent 1.5px);background-size:22px 22px}
+.cal-logo{display:flex;align-items:center;gap:14px;font:600 clamp(44px,6vw,64px) Lexend,sans-serif;letter-spacing:-.03em;color:#14141A}
+.cal-logo svg{width:1.15em;height:1.15em}
+.card:hover .cal-logo svg{animation:spin 1.2s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.chips i{width:34px;height:10px;border-radius:9px}
+/* nymbo */
+.k-nym{background:linear-gradient(180deg,#5BC8FF 0%,#9FE3FF 70%,#DDF6FF 100%)}
+.k-nym img{width:min(100%,400px);height:auto;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 10px 0 rgba(20,20,60,.18))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85;height:26px;animation:drift 18s linear infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(640px)}}
+/* plasmora */
+.k-pla{background:#000;overflow:hidden}
+.blob{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(40px);opacity:.75;animation:morph 9s ease-in-out infinite}
+@keyframes morph{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-30px) scale(1.2)}66%{transform:translate(-50px,30px) scale(.85)}}
+.pla-logo{position:relative;font:700 clamp(42px,6vw,64px) Comfortaa,sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#A8F0FF,#C9A8FF,#FFA8D9,#FFE3A8,#A8F0FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+/* lazotron */
+.k-laz{background:#000}
+.laz{width:min(100%,460px);height:auto;overflow:visible}
+.laz .tube{animation:hue 4s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.laz .beam{animation:zap 2.6s ease-in-out infinite}
+@keyframes zap{0%,100%{opacity:.95}50%{opacity:.55}}
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
+.about p{font-size:19px;color:#3E3E47;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:#fff;border:3px solid #14141A;border-radius:22px;padding:22px;box-shadow:0 6px 0 #14141A}
+.stat b{display:block;font:700 40px/1 "Space Grotesk",sans-serif;margin-bottom:6px}
+.stat:nth-child(1) b{color:#FF5A36}.stat:nth-child(2) b{color:#2A9DF4}.stat:nth-child(3) b{color:#18B26B}.stat:nth-child(4) b{color:#A24BF0}
+.stat span{font-size:15px;color:#55555E}
+/* contact */
+.contact{background:#14141A;color:#fff;border-radius:36px;padding:64px 32px;text-align:center;position:relative;overflow:hidden}
+.contact h2{margin-bottom:16px}.contact p{color:#C9C9D1;margin:0 0 32px;font-size:19px}
+.contact .btn{background:#FF5A36;border-color:#fff;box-shadow:0 5px 0 #fff}
+footer{padding:40px 0 56px;color:#55555E;font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){nav a{margin-left:12px}nav a.hide{display:none}.info{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
 
-  header{padding:22px 0}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .brand span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.03em}
-  .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-  .nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
-  .nav ul a:hover{color:var(--ink)}
+<div class="hero-wrap" style="position:relative">
+<div class="bits" aria-hidden="true">
+<i class="bit" style="left:6%;top:120px;background:#FFD23F"></i>
+<i class="bit c" style="left:16%;top:420px;background:#5BC0FF;animation-delay:-2s"></i>
+<i class="bit" style="left:88%;top:150px;background:#FF8FCF;animation-delay:-4s"></i>
+<i class="bit c" style="left:80%;top:440px;background:#B8F5C9;animation-delay:-1s"></i>
+<i class="bit" style="left:72%;top:620px;width:16px;height:16px;background:#FF5A36;animation-delay:-3s"></i>
+<i class="bit c" style="left:94%;top:330px;width:14px;height:14px;background:#FFD23F;animation-delay:-5s"></i>
+<i class="bit" style="left:3%;top:300px;width:14px;height:14px;background:#C9A8FF;animation-delay:-2.5s"></i>
+</div>
+<header><div class="w nav">
+<a class="brand" href="/" aria-label="Morakli home"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><path d="M14 88 V22 L50 60 L86 22 V88" fill="none" stroke="#14141A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="16" r="9" fill="#FF5A36"/></svg>morakli</a>
+<nav><a href="#work">Work</a><a class="hide" href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  .hero{padding:72px 0 88px}
-  .hero h1{font-size:clamp(44px,7vw,88px);font-weight:700;line-height:1.02;max-width:14ch}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:56ch;margin:24px 0 0}
-  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:36px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;min-height:48px}
-  .cta:hover{background:#000}
+<div class="hero"><div class="w">
+<h1>Curious things, built to <span class="hl y">play</span> and <span class="hl b">learn</span>.</h1>
+<p class="lead">Morakli is a small studio making games, learning tools and living wallpapers that people actually want to open.</p>
+<div class="btns"><a class="btn" href="#work">See what we make</a><a class="btn alt" href="mailto:hello@morakli.com">Say hello</a></div>
+</div></div>
+</div>
 
-  section{padding:72px 0}
-  .label{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-  .section-title{font-size:clamp(30px,4vw,44px);font-weight:700;max-width:20ch}
+<section id="work"><div class="w">
+<p class="kicker">The work</p>
+<h2>Four things, so far.</h2>
+<div class="grid">
 
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-  @media (max-width:760px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:260px}
-  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .card h3{font-size:30px;font-weight:700}
-  .tag{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#F1EFEA;color:#3E3E47;white-space:nowrap}
-  .tag.live{background:#E7F6EC;color:#1C6B3A}
-  .card p{margin:0;color:var(--muted)}
-  .card .meta{margin-top:auto;font-size:14px;color:var(--muted)}
-  .card a.go{margin-top:auto;align-self:flex-start;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
-  .card a.go:hover{color:#000}
+<a class="card" href="/calcali">
+<div class="art k-cal">
+<div class="cal-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M3.84 46.64A33.79 33.79 0 0 1 37.63 12.85" stroke="#FE4A55" stroke-width="5.86" fill="none" stroke-linecap="round"/><path d="M37.63 12.85A22.53 22.53 0 0 1 60.16 35.38" stroke="#53DFFD" stroke-width="5.86" fill="none" stroke-linecap="round"/><path d="M60.16 35.38A11.26 11.26 0 0 1 48.90 46.64" stroke="#1CEB96" stroke-width="5.86" fill="none" stroke-linecap="round"/><path d="M48.90 46.64A11.26 11.26 0 0 1 37.63 35.38" stroke="#F7EB0B" stroke-width="5.86" fill="none" stroke-linecap="round"/></svg>calcali</div>
+<div class="chips" aria-hidden="true"><i style="background:#F7EB0B"></i><i style="background:#1CEB96"></i><i style="background:#53DFFD"></i><i style="background:#FE4A55"></i></div>
+</div>
+<div class="info"><p>A free learning site and social knowledge network, from first sums to first-year uni.</p><span class="tag live">Live</span></div>
+</a>
 
-  .about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
-  @media (max-width:760px){.about{grid-template-columns:1fr;gap:20px}}
-  .about p{margin:0 0 16px;color:var(--muted)}
+<a class="card" href="/nymbo">
+<div class="art k-nym">
+<i class="cloud" style="top:28px;width:90px" aria-hidden="true"></i><i class="cloud" style="top:70px;width:60px;animation-delay:-9s" aria-hidden="true"></i>
+<img src="/nymbo/logo.svg" alt="Nymbo" width="560" height="329">
+</div>
+<div class="info"><p>A blocky 3D team game. Grab blocks, build forts, throw everything, steal the flags.</p><span class="tag">In development</span></div>
+</a>
 
-  .contact{background:var(--ink);color:#fff;border-radius:28px;padding:56px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-  .contact h2{font-size:clamp(28px,4vw,40px)}
-  .contact p{margin:8px 0 0;color:#B9B9C4}
-  .contact a.mail{background:#fff;color:var(--ink);text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;min-height:48px;display:inline-flex;align-items:center}
+<a class="card" href="/plasmora">
+<div class="art k-pla">
+<i class="blob" style="background:#5B7CFF;left:8%;top:10%" aria-hidden="true"></i>
+<i class="blob" style="background:#FF5BB8;right:6%;bottom:0;animation-delay:-3s" aria-hidden="true"></i>
+<i class="blob" style="background:#36E0C8;left:40%;top:40%;width:180px;height:180px;animation-delay:-6s" aria-hidden="true"></i>
+<div class="pla-logo">plasmora</div>
+</div>
+<div class="info"><p>Interactive live wallpapers for Android. Touch them, tilt them, play with them.</p><span class="tag">Coming to Google Play</span></div>
+</a>
 
-  footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
-  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--muted)}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Morakli home">
-      <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M14 88 V22 L50 60 L86 22 V88" fill="none" stroke="#14141A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="50" cy="16" r="9" fill="#FF5A36"/>
-      </svg>
-      <span>morakli</span>
-    </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Our work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<a class="card" href="/lazotron">
+<div class="art k-laz">
+<svg class="laz" viewBox="0 0 520 150" role="img" aria-label="Lazotron">
+<defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#FF2D55"/><stop offset=".25" stop-color="#FFB000"/><stop offset=".5" stop-color="#2DFF8A"/><stop offset=".75" stop-color="#2DB4FF"/><stop offset="1" stop-color="#C02DFF"/></linearGradient>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<mask id="cut"><rect width="520" height="150" fill="#fff"/><path d="M-10 112 L530 44" stroke="#000" stroke-width="12"/></mask></defs>
+<g class="tube" filter="url(#glow)" mask="url(#cut)"><text x="260" y="98" text-anchor="middle" font-family="Audiowide,sans-serif" font-size="74" fill="none" stroke="url(#rgb)" stroke-width="4">LAZOTRON</text></g>
+<path class="beam" d="M-10 112 L530 44" stroke="#fff" stroke-width="2.5" filter="url(#glow)"/>
+</svg>
+</div>
+<div class="info"><p>Mini-golf meets air hockey, in neon. Bank it off the walls and sink it.</p><span class="tag">In development</span></div>
+</a>
 
-<main>
-  <div class="wrap hero">
-    <h1>Curious things, built to <em>play</em> and <em>learn</em>.</h1>
-    <p>Morakli is an independent studio making learning tools, games and interactive apps for the web and Android.</p>
-    <a class="cta" href="#work">See what we make
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-    </a>
-  </div>
+</div></div></section>
 
-  <section id="work">
-    <div class="wrap">
-      <p class="label">Our work</p>
-      <h2 class="section-title">Four projects, one curious studio.</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="top"><h3>Calcali</h3><span class="tag live">Live</span></div>
-          <p>A free learning site and social knowledge network. Maths from kindergarten to first-year university, physics, science and English, plus a community where anyone can ask, answer and teach.</p>
-          <a class="go" href="https://calcali.app">Visit Calcali</a>
-        </article>
-        <article class="card">
-          <div class="top"><h3>Nymbo</h3><span class="tag">In development</span></div>
-          <p>A blocky 3D online team game. Grab blocks, build defences, throw everything, and steal the other team’s flags. Plays right in the browser.</p>
-          <a class="go" href="https://aliryklief.github.io/nymbo/">Try the preview</a>
-        </article>
-        <article class="card">
-          <div class="top"><h3>Plasmora</h3><span class="tag">Coming to Google Play</span></div>
-          <p>Interactive live wallpapers for Android. Many scenes in one app, all reacting to your touch, made to look great on phones, tablets and foldables.</p>
-          <p class="meta">Android</p>
-        </article>
-        <article class="card">
-          <div class="top"><h3>Lazotron</h3><span class="tag">In development</span></div>
-          <p>Mini-golf meets air hockey. A campaign, free play and two-player mode, born from one of Plasmora’s scenes.</p>
-          <p class="meta">Mobile and web</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="about"><div class="w about">
+<div>
+<p class="kicker">About</p>
+<h2>Made by a teacher who builds.</h2>
+<p>Morakli started in a classroom. Everything here is built to be used: by students, by players, by anyone who likes a screen that does something surprising.</p>
+<p>Each product stands on its own, with its own name, its own look and its own home.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>4</b><span>products in the making</span></div>
+<div class="stat"><b>0</b><span>ads, anywhere</span></div>
+<div class="stat"><b>3</b><span>curricula covered by Calcali</span></div>
+<div class="stat"><b>21</b><span>living wallpapers in Plasmora</span></div>
+</div>
+</div></section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <p class="label">About</p>
-        <h2 class="section-title">Made by a teacher who builds.</h2>
-      </div>
-      <div>
-        <p>Morakli began in a maths classroom. Everything we make starts with the same question: how do you make something people actually want to come back to, whether it’s a lesson, a game or the wallpaper on their phone?</p>
-        <p>We keep things simple, fast and free to try, and we build for every screen, from the smallest phone to the largest foldable.</p>
-      </div>
-    </div>
-  </section>
+<section id="contact" style="padding-top:24px"><div class="w">
+<div class="contact">
+<h2>Let’s talk.</h2>
+<p>Questions, ideas, partnerships, or just to say you liked something.</p>
+<a class="btn" href="mailto:hello@morakli.com">hello@morakli.com</a>
+</div>
+</div></section>
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2>Say hello.</h2>
-          <p>Questions, ideas or partnerships, we read everything.</p>
-        </div>
-        <a class="mail" href="mailto:hello@morakli.com">hello@morakli.com</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap row">
-    <span>© 2026 Morakli</span>
-    <a href="mailto:hello@morakli.com">hello@morakli.com</a>
-  </div>
-</footer>
-</body>
-</html>
+<footer><div class="w"><span>© 2026 Morakli</span><span><a href="/calcali">Calcali</a> · <a href="/nymbo">Nymbo</a> · <a href="/plasmora">Plasmora</a> · <a href="/lazotron">Lazotron</a></span></div></footer>
+</body></html>
